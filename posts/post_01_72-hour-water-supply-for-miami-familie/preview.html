@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post #01 — 72-Hour Water Supply for Miami Families | StormReady Miami</title>
+  <style>
+    :root {
+      --bg: #0e0622;
+      --card: #1a0b38;
+      --pink: #ff2a85;
+      --cyan: #00f0ff;
+      --gold: #ffd147;
+      --text: #f5f0ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 60px;
+      background: radial-gradient(circle at top, #2c0e5c 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      max-width: 1480px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+      padding-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.03em;
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+    }
+    .meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .pill {
+      background: rgba(255, 42, 133, 0.22);
+      border: 1px solid var(--pink);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .slides-row {
+      max-width: 1480px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(220px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+    }
+    .slide-card {
+      background: var(--card);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .slide-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .slide-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .caption-box, .reel-box {
+      max-width: 1480px;
+      margin: 0 auto 24px;
+      background: var(--card);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+    .caption-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    button {
+      background: linear-gradient(90deg, var(--pink), #ff7060);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0;
+      color: #fff;
+    }
+    video {
+      max-height: 520px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 1180px) {
+      .slides-row { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌴 STORMREADY MIAMI — Post #01: 72-Hour Water Supply for Miami Families</h1>
+    <div class="meta">
+      <span class="pill">1080×1350 Carousel (5 Slides)</span>
+      <span class="pill">Copy: fallback (missing AI_API_KEY or AI_MODEL)</span>
+    </div>
+  </header>
+
+  <section class="slides-row">
+    
+        <div class="slide-card">
+          <div class="slide-label">Slide 1 / 5</div>
+          <img src="slide_1_hook.png" alt="Slide 1" />
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-label">Slide 2 / 5</div>
+          <img src="slide_2_tip1.png" alt="Slide 2" />
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-label">Slide 3 / 5</div>
+          <img src="slide_3_tip2.png" alt="Slide 3" />
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-label">Slide 4 / 5</div>
+          <img src="slide_4_tip3.png" alt="Slide 4" />
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-label">Slide 5 / 5</div>
+          <img src="slide_5_cta.png" alt="Slide 5" />
+        </div>
+  </section>
+
+  <section class="caption-box">
+    <div class="caption-header">
+      <h2>Instagram Caption &amp; Hashtags</h2>
+      <button onclick="copyCaption()">Copy Caption</button>
+    </div>
+    <pre id="caption">🌴⚡ 72-Hour Water Supply for Miami Families — Miami families, don&#x27;t wait for the spaghetti models to start prepping!
+
+Swipe through these 3 quick steps and share this with your family group chat. En Miami nos preparamos juntos antes de que llegue la tormenta.
+
+👉 Free family plan: stormready.streamlit.app
+
+#StormReadyMiami #MiamiHurricanePrep #HurricaneSeason #MiamiDade #SouthFloridaFamilies #305 #HuracanMiami #EmergencyPrep #MiamiLife #StayStormReady</pre>
+  </section>
+
+  
+
+  <script>
+    function copyCaption() {
+      const text = document.getElementById('caption').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('button');
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = 'Copy Caption', 1600);
+      });
+    }
+  </script>
+</body>
+</html>
