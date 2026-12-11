@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StormReady Miami — Automated Instagram Carousel Pipeline</title>
+  <style>
+    :root {
+      --bg: #0c0520;
+      --card: #180a36;
+      --card-2: #210e48;
+      --pink: #ff2a85;
+      --cyan: #00f0ff;
+      --gold: #ffd147;
+      --coral: #ff7060;
+      --text: #f6f1ff;
+      --muted: #c7b8e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 24px 80px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 42, 133, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(0, 240, 255, 0.16), transparent 45%),
+        linear-gradient(180deg, #1b083b 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 1460px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.14), rgba(0, 240, 255, 0.1));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.55);
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--pink), var(--coral));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 42, 133, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .step-num {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .step strong { display: block; color: var(--cyan); margin-bottom: 4px; }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+
+    .post-section {
+      background: var(--card);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+    .post-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .post-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--cyan);
+    }
+    .post-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 42, 133, 0.18);
+      border: 1px solid rgba(255, 42, 133, 0.6);
+      color: #fff;
+    }
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .slide {
+      background: var(--card-2);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+      padding: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .slide:hover { transform: translateY(-3px); border-color: var(--pink); }
+    .slide span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .slide img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+    .caption-bar {
+      background: rgba(12, 5, 32, 0.7);
+      border: 1px solid rgba(255, 42, 133, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .caption-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .caption-top h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    button.copy-btn {
+      background: linear-gradient(90deg, var(--pink), var(--coral));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #f4eeff;
+    }
+    .queue-box {
+      background: var(--card);
+      border: 1px solid rgba(255, 209, 71, 0.35);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+    .queue-box h2 { margin: 0 0 12px; color: var(--gold); font-size: 1.15rem; }
+    .queue-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .queue-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .queue-list li.done { opacity: 0.65; border-color: rgba(0, 240, 255, 0.3); }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tag-done { background: rgba(0, 240, 255, 0.2); color: var(--cyan); }
+    .tag-next { background: rgba(255, 42, 133, 0.25); color: #ff8dc0; }
+
+    @media (max-width: 1050px) {
+      .slides-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="badge">Agentic Marketing Hackathon Demo</div>
+        <h1>🌴 StormReady Miami — Automated Carousel Factory</h1>
+        <p class="subtitle">
+          One command turns the next hurricane-prep topic into a 5-slide bilingual (EN/ES) Vice City Instagram carousel (1080×1350 PNG), caption + hashtags, and preview — driving Miami families to the free hurricane planner.
+        </p>
+      </div>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://stormready.streamlit.app" target="_blank" rel="noopener">⚡ Try StormReady App</a>
+        <a class="btn btn-secondary" href="https://github.com/rgadala/stormready-content" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </header>
+
+    <section class="pipeline">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <strong>Topic Queue</strong>
+        <p>Reads the next unused Miami hurricane-prep topic from <code>topics.txt</code>.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <strong>Bilingual Copy Agent</strong>
+        <p>Generates EN headline + ES subtitle + caption via Groq/OpenAI SDK (with offline fallback).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <strong>Vice City Renderer</strong>
+        <p>Renders 5 mobile-readable 1080×1350 PNG slides with Pillow neon glow &amp; palm silhouettes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <strong>Publish-Ready Output</strong>
+        <p>Saves <code>caption.txt</code>, builds <code>preview.html</code>, and marks the topic <code>[USED]</code>.</p>
+      </div>
+    </section>
+
+    <section class="post-section">
+      <div class="post-head">
+        <h2>Post #01 — 72-Hour Water Supply for Miami Families</h2>
+        <div class="post-meta">
+          <span class="pill">5 Slides • 1080×1350</span>
+          <a class="btn btn-secondary" style="padding:7px 14px;font-size:0.82rem;" href="posts/post_01_72-hour-water-supply-for-miami-familie/preview.html">Open Standalone Preview ↗</a>
+        </div>
+      </div>
+      <div class="slides-grid">
+        <a class="slide" href="posts/post_01_72-hour-water-supply-for-miami-familie/slide_1_hook.png" target="_blank"><span>1 / Hook</span><img src="posts/post_01_72-hour-water-supply-for-miami-familie/slide_1_hook.png" alt="Post 1 Slide 1" loading="lazy" /></a>
+        <a class="slide" href="posts/post_01_72-hour-water-supply-for-miami-familie/slide_2_tip1.png" target="_blank"><span>2 / Tip 01</span><img src="posts/post_01_72-hour-water-supply-for-miami-familie/slide_2_tip1.png" alt="Post 1 Slide 2" loading="lazy" /></a>
+        <a class="slide" href="posts/post_01_72-hour-water-supply-for-miami-familie/slide_3_tip2.png" target="_blank"><span>3 / Tip 02</span><img src="posts/post_01_72-hour-water-supply-for-miami-familie/slide_3_tip2.png" alt="Post 1 Slide 3" loading="lazy" /></a>
+        <a class="slide" href="posts/post_01_72-hour-water-supply-for-miami-familie/slide_4_tip3.png" target="_blank"><span>4 / Tip 03</span><img src="posts/post_01_72-hour-water-supply-for-miami-familie/slide_4_tip3.png" alt="Post 1 Slide 4" loading="lazy" /></a>
+        <a class="slide" href="posts/post_01_72-hour-water-supply-for-miami-familie/slide_5_cta.png" target="_blank"><span>5 / CTA</span><img src="posts/post_01_72-hour-water-supply-for-miami-familie/slide_5_cta.png" alt="Post 1 Slide 5" loading="lazy" /></a>
+      </div>
+      <div class="caption-bar">
+        <div class="caption-top">
+          <h3>Instagram Caption &amp; Hashtags</h3>
+          <button class="copy-btn" onclick="copyText('cap1', this)">Copy Caption</button>
+        </div>
+        <pre id="cap1">🌴⚡ 72-Hour Water Supply for Miami Families — Miami families, don't wait for the spaghetti models to start prepping!
+
+Swipe through these 3 quick steps and share this with your family group chat. En Miami nos preparamos juntos antes de que llegue la tormenta.
+
+👉 Free family plan: stormready.streamlit.app
+
+#StormReadyMiami #MiamiHurricanePrep #HurricaneSeason #MiamiDade #SouthFloridaFamilies #305 #HuracanMiami #EmergencyPrep #MiamiLife #StayStormReady</pre>
+      </div>
+    </section>
+
+    <section class="post-section">
+      <div class="post-head">
+        <h2>Post #02 — Miami-Dade Evacuation Zones Explained</h2>
+        <div class="post-meta">
+          <span class="pill">5 Slides • 1080×1350</span>
+          <a class="btn btn-secondary" style="padding:7px 14px;font-size:0.82rem;" href="posts/post_02_miami-dade-evacuation-zones-explained/preview.html">Open Standalone Preview ↗</a>
+        </div>
+      </div>
+      <div class="slides-grid">
+        <a class="slide" href="posts/post_02_miami-dade-evacuation-zones-explained/slide_1_hook.png" target="_blank"><span>1 / Hook</span><img src="posts/post_02_miami-dade-evacuation-zones-explained/slide_1_hook.png" alt="Post 2 Slide 1" loading="lazy" /></a>
+        <a class="slide" href="posts/post_02_miami-dade-evacuation-zones-explained/slide_2_tip1.png" target="_blank"><span>2 / Tip 01</span><img src="posts/post_02_miami-dade-evacuation-zones-explained/slide_2_tip1.png" alt="Post 2 Slide 2" loading="lazy" /></a>
+        <a class="slide" href="posts/post_02_miami-dade-evacuation-zones-explained/slide_3_tip2.png" target="_blank"><span>3 / Tip 02</span><img src="posts/post_02_miami-dade-evacuation-zones-explained/slide_3_tip2.png" alt="Post 2 Slide 3" loading="lazy" /></a>
+        <a class="slide" href="posts/post_02_miami-dade-evacuation-zones-explained/slide_4_tip3.png" target="_blank"><span>4 / Tip 03</span><img src="posts/post_02_miami-dade-evacuation-zones-explained/slide_4_tip3.png" alt="Post 2 Slide 4" loading="lazy" /></a>
+        <a class="slide" href="posts/post_02_miami-dade-evacuation-zones-explained/slide_5_cta.png" target="_blank"><span>5 / CTA</span><img src="posts/post_02_miami-dade-evacuation-zones-explained/slide_5_cta.png" alt="Post 2 Slide 5" loading="lazy" /></a>
+      </div>
+      <div class="caption-bar">
+        <div class="caption-top">
+          <h3>Instagram Caption &amp; Hashtags</h3>
+          <button class="copy-btn" onclick="copyText('cap2', this)">Copy Caption</button>
+        </div>
+        <pre id="cap2">🌴⚡ Miami-Dade Evacuation Zones Explained — Miami families, don't wait for the spaghetti models to start prepping!
+
+Swipe through these 3 quick steps and share this with your family group chat. En Miami nos preparamos juntos antes de que llegue la tormenta.
+
+👉 Free family plan: stormready.streamlit.app
+
+#StormReadyMiami #MiamiHurricanePrep #HurricaneSeason #MiamiDade #SouthFloridaFamilies #305 #HuracanMiami #EmergencyPrep #MiamiLife #StayStormReady</pre>
+      </div>
+    </section>
+
+    <section class="queue-box">
+      <h2>Topic Queue (topics.txt) — 2 Published, 8 Ready</h2>
+      <ul class="queue-list">
+        <li class="done"><span class="tag tag-done">Used</span> 72-Hour Water Supply for Miami Families</li>
+        <li class="done"><span class="tag tag-done">Used</span> Miami-Dade Evacuation Zones Explained</li>
+        <li><span class="tag tag-next">Next</span> Generator Safety: Stop Carbon Monoxide</li>
+        <li><span class="tag tag-next">Queued</span> Hurricane-Proofing Your Fridge &amp; Freezer</li>
+        <li><span class="tag tag-next">Queued</span> Important Documents Go-Bag Checklist</li>
+        <li><span class="tag tag-next">Queued</span> Keeping Kids Calm During a Tropical Storm</li>
+        <li><span class="tag tag-next">Queued</span> Power Bank &amp; Charging Plan Before Landfall</li>
+        <li><span class="tag tag-next">Queued</span> Pet Hurricane Kit for South Florida</li>
+        <li><span class="tag tag-next">Queued</span> What to Do 48 Hours Before a Hurricane Watch</li>
+        <li><span class="tag tag-next">Queued</span> Post-Storm Safety: Floodwater &amp; Downed Lines</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = 'Copy Caption', 1500);
+      });
+    }
+  </script>
+</body>
+</html>
